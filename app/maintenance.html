@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TutorHamster — Maintenance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --apple-amber: #f59e0b;
+      --apple-surface: #f5f5f7;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-muted: #86868b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    body {
+      font-family: 'Baloo Bhaijaan 2', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      background: radial-gradient(120% 120% at 50% 8%, #ffffff 0%, #f5f6fa 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px;
+    }
+
+    .maintenance-card {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border: 1px solid var(--apple-border);
+      border-radius: 28px;
+      box-shadow:
+        0 26px 60px -16px rgba(15, 23, 42, 0.11),
+        0 0 0 1px rgba(0, 0, 0, 0.03),
+        0 8px 24px -4px rgba(15, 23, 42, 0.04);
+      padding: 36px 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .service-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      color: #b45309;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .service-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.65; }
+    }
+
+    .code-tag {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(180, 83, 9, 0.12);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: none;
+    }
+
+    .hero-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(0, 113, 227, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d97706;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 26px -10px rgba(217, 119, 6, 0.26);
+    }
+
+    .hero-badge svg {
+      width: 42px;
+      height: 42px;
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .maintenance-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .maintenance-desc {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      max-width: 440px;
+    }
+
+    /* Rotating 3-Second Diagnostic Status Box */
+    .status-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      background: var(--apple-surface);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      min-height: 48px;
+    }
+
+    .status-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .status-text.fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* Authentic Crisp 12-Blade Apple UIActivityIndicatorView SVG Spinner */
+    svg.apple-spinner {
+      width: 19px;
+      height: 19px;
+      display: inline-block;
+      flex-shrink: 0;
+      color: var(--apple-blue);
+    }
+    svg.apple-spinner rect {
+      fill: currentColor;
+      opacity: 0.14;
+      animation-name: appleBladeFade;
+      animation-duration: 0.96s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    svg.apple-spinner rect:nth-child(1)  { animation-delay: -0.96s; }
+    svg.apple-spinner rect:nth-child(2)  { animation-delay: -0.88s; }
+    svg.apple-spinner rect:nth-child(3)  { animation-delay: -0.80s; }
+    svg.apple-spinner rect:nth-child(4)  { animation-delay: -0.72s; }
+    svg.apple-spinner rect:nth-child(5)  { animation-delay: -0.64s; }
+    svg.apple-spinner rect:nth-child(6)  { animation-delay: -0.56s; }
+    svg.apple-spinner rect:nth-child(7)  { animation-delay: -0.48s; }
+    svg.apple-spinner rect:nth-child(8)  { animation-delay: -0.40s; }
+    svg.apple-spinner rect:nth-child(9)  { animation-delay: -0.32s; }
+    svg.apple-spinner rect:nth-child(10) { animation-delay: -0.24s; }
+    svg.apple-spinner rect:nth-child(11) { animation-delay: -0.16s; }
+    svg.apple-spinner rect:nth-child(12) { animation-delay: -0.08s; }
+
+    @keyframes appleBladeFade {
+      0% { opacity: 1; }
+      100% { opacity: 0.14; }
+    }
+
+    /* 10-Second Auto-Retry Countdown & Progress Capsule */
+    .countdown-wrap {
+      width: 100%;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .countdown-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0071e3, #6366f1);
+      border-radius: 999px;
+      transition: width 0.95s linear;
+    }
+
+    .btn-retry {
+      padding: 10px 26px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      background: var(--apple-blue);
+      color: #ffffff;
+      border: none;
+      outline: none;
+      box-shadow: 0 6px 16px -4px rgba(0, 113, 227, 0.42);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-retry:hover:not(:disabled) {
+      background: var(--apple-blue-hover);
+      box-shadow: 0 8px 20px -4px rgba(0, 113, 227, 0.50);
+      transform: translateY(-1px);
+    }
+
+    .btn-retry:disabled {
+      opacity: 0.65;
+      cursor: progress;
+    }
+
+    .btn-retry svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+    }
+
+    .version-footer {
+      margin-top: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    html[dir="rtl"] {
+      direction: rtl;
+    }
+  </style>
+</head>
+<body>
+  <div class="maintenance-card">
+    <div class="service-pill">
+      <span class="service-dot"></span>
+      <span id="maintenance-badge"></span>
+      <span class="code-tag" id="error-code-tag"></span>
+    </div>
+
+    <div class="hero-badge" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+      </svg>
+    </div>
+
+    <h1 class="maintenance-title" id="maintenance-title"></h1>
+    <p class="maintenance-desc" id="maintenance-desc"></p>
+
+    <!-- Rotating 3-Second Diagnostic Status Box with Authentic Apple SVG Spinner -->
+    <div class="status-box">
+      <svg class="apple-spinner" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(0 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(30 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(60 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(90 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(120 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(150 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(180 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(210 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(240 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(270 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(300 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(330 18 18)"/>
+      </svg>
+      <span class="status-text" id="rotating-status"></span>
+    </div>
+
+    <!-- 10-Second Countdown & Progress Capsule -->
+    <div class="countdown-wrap">
+      <div class="countdown-label" id="countdown-label"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="countdown-bar"></div>
+      </div>
+    </div>
+
+    <button class="btn-retry" id="btn-retry" type="button">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+      </svg>
+      <span id="btn-retry-text"></span>
+    </button>
+
+    <div class="version-footer" id="maintenance-version"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const errorCode = params.get('code');
+
+    let lang = window.offlineLocale || {
+      lang: 'ar',
+      dir: 'rtl',
+      maintenanceBadge: 'إشعار الخدمة',
+      maintenanceTitle: 'النظام قيد الصيانة',
+      maintenanceDesc: 'نواجه توقفاً مؤقتاً في الخادم حالياً. لا تقلق، يتم التحقق تلقائياً وإعادة فتح المنصة فور استقرار الخدمة.',
+      maintenanceRetryIn: 'إعادة المحاولة تلقائياً خلال {seconds} ث',
+      maintenanceRetryingNow: 'جاري إعادة محاولة الاتصال الآن...',
+      maintenanceRetryBtn: 'إعادة المحاولة الآن',
+      maintenanceMessages: [
+        'جاري التحقق من المشكلة...',
+        'جاري محاولة الاتصال بالخادم المركزي...',
+        'جاري فحص استجابة البوابة واستقرار الخوادم...',
+        'جاري تهيئة عودة الاتصال بالمنصة التعليمية...'
+      ]
+    };
+
+    const badgeEl = document.getElementById('maintenance-badge');
+    const codeTagEl = document.getElementById('error-code-tag');
+    const titleEl = document.getElementById('maintenance-title');
+    const descEl = document.getElementById('maintenance-desc');
+    const statusEl = document.getElementById('rotating-status');
+    const countdownLabelEl = document.getElementById('countdown-label');
+    const countdownBarEl = document.getElementById('countdown-bar');
+    const btnRetry = document.getElementById('btn-retry');
+    const btnRetryText = document.getElementById('btn-retry-text');
+    const versionEl = document.getElementById('maintenance-version');
+
+    if (errorCode) {
+      codeTagEl.textContent = 'HTTP ' + errorCode;
+      codeTagEl.style.display = 'inline-block';
+    }
+
+    let messageIndex = 0;
+    const RETRY_INTERVAL_SEC = 10;
+    let secondsLeft = RETRY_INTERVAL_SEC;
+    let isChecking = false;
+
+    function getMessages() {
+      if (Array.isArray(lang.maintenanceMessages) && lang.maintenanceMessages.length > 0) {
+        return lang.maintenanceMessages;
+      }
+      return [
+        'جاري التحقق من المشكلة...',
+        'جاري محاولة الاتصال بالخادم المركزي...'
+      ];
+    }
+
+    function renderStaticLocale() {
+      document.documentElement.lang = lang.lang || 'ar';
+      document.documentElement.dir = lang.dir || 'rtl';
+      badgeEl.textContent = lang.maintenanceBadge || 'Service Notice';
+      titleEl.textContent = lang.maintenanceTitle || 'System Under Maintenance';
+      descEl.textContent = lang.maintenanceDesc || '';
+      btnRetryText.textContent = lang.maintenanceRetryBtn || 'Retry Now';
+      if (lang.appVersion) {
+        versionEl.textContent = 'TutorHamster v' + lang.appVersion;
+      }
+      const msgs = getMessages();
+      statusEl.textContent = msgs[messageIndex % msgs.length];
+      renderCountdown();
+    }
+
+    function renderCountdown() {
+      if (isChecking) {
+        countdownLabelEl.textContent = lang.maintenanceRetryingNow || 'Reconnecting...';
+        countdownBarEl.style.width = '100%';
+        return;
+      }
+      const tpl = lang.maintenanceRetryIn || 'Retrying in {seconds}s';
+      countdownLabelEl.textContent = tpl.replace('{seconds}', String(secondsLeft));
+      const pct = ((RETRY_INTERVAL_SEC - secondsLeft) / RETRY_INTERVAL_SEC) * 100;
+      countdownBarEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+
+    renderStaticLocale();
+
+    // Rotate diagnostic status phrases smoothly every 3 seconds
+    setInterval(() => {
+      const msgs = getMessages();
+      if (msgs.length <= 1) return;
+      statusEl.classList.add('fading');
+      setTimeout(() => {
+        messageIndex = (messageIndex + 1) % msgs.length;
+        statusEl.textContent = msgs[messageIndex];
+        statusEl.classList.remove('fading');
+      }, 280);
+    }, 3000);
+
+    async function runServerRetry() {
+      if (isChecking) return;
+      isChecking = true;
+      btnRetry.disabled = true;
+      renderCountdown();
+
+      try {
+        if (window.maintenanceAPI && typeof window.maintenanceAPI.checkServerHealth === 'function') {
+          await window.maintenanceAPI.checkServerHealth();
+        } else if (window.offlineAPI && typeof window.offlineAPI.retryConnection === 'function') {
+          window.offlineAPI.retryConnection();
+        }
+      } catch (e) {}
+
+      // If still on maintenance page after probe, reset 10s countdown cleanly
+      setTimeout(() => {
+        isChecking = false;
+        btnRetry.disabled = false;
+        secondsLeft = RETRY_INTERVAL_SEC;
+        countdownBarEl.style.transition = 'none';
+        countdownBarEl.style.width = '0%';
+        void countdownBarEl.offsetWidth;
+        countdownBarEl.style.transition = 'width 0.95s linear';
+        renderCountdown();
+      }, 800);
+    }
+
+    // 1-second tick for 10-second auto-retry loop
+    setInterval(() => {
+      if (isChecking) return;
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        renderCountdown();
+        runServerRetry();
+      } else {
+        renderCountdown();
+      }
+    }, 1000);
+
+    btnRetry.addEventListener('click', () => {
+      runServerRetry();
+    });
+
+    if (window.maintenanceAPI && typeof window.maintenanceAPI.onLocaleChanged === 'function') {
+      window.maintenanceAPI.onLocaleChanged((newLocale) => {
+        if (!newLocale) return;
+        lang = { ...newLocale };
+        renderStaticLocale();
+      });
+    }
+  </script>
+</body>
+</html>

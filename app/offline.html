@@ -121,41 +121,38 @@
       color: var(--text-secondary);
     }
 
-    /* 12-Blade Authentic Apple Spinner */
-    .apple-spinner {
-      position: relative;
-      width: 16px;
-      height: 16px;
+    /* Authentic Crisp 12-Blade Apple UIActivityIndicatorView SVG Spinner */
+    svg.apple-spinner {
+      width: 18px;
+      height: 18px;
       display: inline-block;
       flex-shrink: 0;
+      color: var(--apple-blue);
     }
-    .apple-spinner div {
-      width: 9%;
-      height: 26%;
-      background: var(--apple-blue);
-      position: absolute;
-      left: 45.5%;
-      top: 37%;
-      opacity: 0;
-      border-radius: 50px;
-      animation: appleFade 1.2s linear infinite;
+    svg.apple-spinner rect {
+      fill: currentColor;
+      opacity: 0.14;
+      animation-name: appleBladeFade;
+      animation-duration: 0.96s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
-    .apple-spinner .bar1  { transform: rotate(0deg) translate(0, -135%); animation-delay: 0s; }
-    .apple-spinner .bar2  { transform: rotate(30deg) translate(0, -135%); animation-delay: -1.1s; }
-    .apple-spinner .bar3  { transform: rotate(60deg) translate(0, -135%); animation-delay: -1.0s; }
-    .apple-spinner .bar4  { transform: rotate(90deg) translate(0, -135%); animation-delay: -0.9s; }
-    .apple-spinner .bar5  { transform: rotate(120deg) translate(0, -135%); animation-delay: -0.8s; }
-    .apple-spinner .bar6  { transform: rotate(150deg) translate(0, -135%); animation-delay: -0.7s; }
-    .apple-spinner .bar7  { transform: rotate(180deg) translate(0, -135%); animation-delay: -0.6s; }
-    .apple-spinner .bar8  { transform: rotate(210deg) translate(0, -135%); animation-delay: -0.5s; }
-    .apple-spinner .bar9  { transform: rotate(240deg) translate(0, -135%); animation-delay: -0.4s; }
-    .apple-spinner .bar10 { transform: rotate(270deg) translate(0, -135%); animation-delay: -0.3s; }
-    .apple-spinner .bar11 { transform: rotate(300deg) translate(0, -135%); animation-delay: -0.2s; }
-    .apple-spinner .bar12 { transform: rotate(330deg) translate(0, -135%); animation-delay: -0.1s; }
+    svg.apple-spinner rect:nth-child(1)  { animation-delay: -0.96s; }
+    svg.apple-spinner rect:nth-child(2)  { animation-delay: -0.88s; }
+    svg.apple-spinner rect:nth-child(3)  { animation-delay: -0.80s; }
+    svg.apple-spinner rect:nth-child(4)  { animation-delay: -0.72s; }
+    svg.apple-spinner rect:nth-child(5)  { animation-delay: -0.64s; }
+    svg.apple-spinner rect:nth-child(6)  { animation-delay: -0.56s; }
+    svg.apple-spinner rect:nth-child(7)  { animation-delay: -0.48s; }
+    svg.apple-spinner rect:nth-child(8)  { animation-delay: -0.40s; }
+    svg.apple-spinner rect:nth-child(9)  { animation-delay: -0.32s; }
+    svg.apple-spinner rect:nth-child(10) { animation-delay: -0.24s; }
+    svg.apple-spinner rect:nth-child(11) { animation-delay: -0.16s; }
+    svg.apple-spinner rect:nth-child(12) { animation-delay: -0.08s; }
 
-    @keyframes appleFade {
-      from { opacity: 1; }
-      to { opacity: 0.15; }
+    @keyframes appleBladeFade {
+      0% { opacity: 1; }
+      100% { opacity: 0.14; }
     }
 
     /* Apple-style Action Button */
@@ -205,11 +202,20 @@
 
     <!-- Attempting to Connect Box with Apple Activity Spinner -->
     <div class="status-box">
-      <div class="apple-spinner">
-        <div class="bar1"></div><div class="bar2"></div><div class="bar3"></div><div class="bar4"></div>
-        <div class="bar5"></div><div class="bar6"></div><div class="bar7"></div><div class="bar8"></div>
-        <div class="bar9"></div><div class="bar10"></div><div class="bar11"></div><div class="bar12"></div>
-      </div>
+      <svg class="apple-spinner" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(0 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(30 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(60 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(90 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(120 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(150 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(180 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(210 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(240 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(270 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(300 18 18)"/>
+        <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(330 18 18)"/>
+      </svg>
       <span class="status-text" id="offline-connecting"></span>
     </div>
 

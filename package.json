@@ -1,11 +1,13 @@
 {
   "name": "tutorhamster-desktop",
-  "version": "2.0.5",
+  "version": "2.1.0",
   "description": "TutorHamster Desktop App",
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
     "build:icons": "node scripts/convert-icons.js",
+    "build:cursors": "node scripts/convert-cursors.js",
+    "build:sound": "node scripts/generate-sound.js",
     "build:mac": "electron-builder --mac && node scripts/organize-release.js",
     "dist": "electron-builder --win && node scripts/organize-release.js",
     "dist:portable": "electron-builder --win portable",
@@ -38,7 +40,8 @@
       "icon": "assets/icons/icon.ico",
       "asar": true,
       "asarUnpack": [
-        "assets/icons/**/*"
+        "assets/icons/**/*",
+        "assets/sounds/**/*"
       ]
     },
     "nsis": {

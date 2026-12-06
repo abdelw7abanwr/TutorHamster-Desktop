@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TutorHamster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-deep: #180732;
+      --brand-royal: #2d115c;
+      --brand-accent: #4c1d95;
+      --brand-accent-hover: #5b21b6;
+      --brand-gold: #f5b700;
+      --brand-gold-soft: #fde68a;
+      --canvas-bg: #ffffff;
+      --surface-muted: #f5f4f8;
+      --surface-card: #faf9fc;
+      --border-subtle: rgba(24, 7, 50, 0.09);
+      --border-strong: rgba(24, 7, 50, 0.16);
+      --ink-primary: #14101f;
+      --ink-secondary: #5c576b;
+      --ink-muted: #847f94;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: rgba(220, 38, 38, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-drag: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Baloo Bhaijaan 2', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--canvas-bg);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Full-Viewport Asymmetric Desktop Studio Split */
+    .studio-shell {
+      display: grid;
+      grid-template-columns: minmax(380px, 44%) 1fr;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ==========================================
+       Brand Showcase Panel (TutorHamster Royal)
+       ========================================== */
+    .brand-panel {
+      position: relative;
+      background:
+        radial-gradient(90% 60% at 22% 8%, rgba(245, 183, 0, 0.14) 0%, rgba(245, 183, 0, 0) 60%),
+        radial-gradient(85% 75% at 85% 92%, rgba(124, 58, 237, 0.28) 0%, rgba(124, 58, 237, 0) 65%),
+        linear-gradient(160deg, #16062e 0%, #240c4a 52%, #1b0838 100%);
+      color: #ffffff;
+      padding: 32px 38px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 10%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .brand-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      padding: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .version-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .brand-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .artwork-frame {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 3;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 28px 60px -18px rgba(7, 2, 18, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .brand-headline {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .brand-desc {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: rgba(243, 240, 255, 0.76);
+    }
+
+    /* Functional 2-Step Indicator */
+    .step-rail {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .step-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.52);
+      transition: color 0.24s ease;
+    }
+
+    .step-node.active {
+      color: #ffffff;
+    }
+
+    .step-node.done {
+      color: var(--brand-gold-soft);
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.65);
+      transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+      flex-shrink: 0;
+    }
+
+    .step-node.active .step-badge {
+      background: var(--brand-gold);
+      border-color: var(--brand-gold);
+      color: #1a0933;
+      box-shadow: 0 0 0 4px rgba(245, 183, 0, 0.20);
+    }
+
+    .step-node.done .step-badge {
+      background: rgba(245, 183, 0, 0.20);
+      border-color: var(--brand-gold);
+      color: var(--brand-gold);
+    }
+
+    .step-connector {
+      flex: 1;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-connector-fill {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 0%;
+      background: var(--brand-gold);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-rail.step-2 .step-connector-fill {
+      width: 100%;
+    }
+
+    /* ==========================================
+       Interactive Form Workspace Panel
+       ========================================== */
+    .form-panel {
+      position: relative;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 26px 40px 32px;
+      overflow-y: auto;
+    }
+
+    .workspace-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
+      flex-shrink: 0;
+    }
+
+    .back-academy-btn {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .back-academy-btn.visible {
+      display: inline-flex;
+    }
+
+    .back-academy-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .back-academy-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Top Language Selector */
+    .lang-picker {
+      position: relative;
+      margin-inline-start: auto;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lang-trigger:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .lang-trigger:focus-visible,
+    .back-academy-btn:focus-visible,
+    .btn-secondary:focus-visible,
+    .academy-card:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 2px;
+    }
+
+    .lang-trigger .chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      transition: transform 0.22s ease;
+    }
+
+    .lang-picker.open .lang-trigger .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-flag {
+      width: 20px;
+      height: 14px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-end: 0;
+      width: 200px;
+      padding: 6px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 44px -12px rgba(24, 7, 50, 0.18), 0 4px 12px rgba(24, 7, 50, 0.06);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top center;
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 30;
+    }
+
+    .lang-picker.open .lang-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .lang-item:hover {
+      background: var(--surface-muted);
+    }
+
+    .lang-item.active {
+      background: rgba(76, 29, 149, 0.09);
+      color: var(--brand-accent);
+    }
+
+    .lang-item-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .lang-check {
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      color: var(--brand-accent);
+    }
+
+    .lang-item.active .lang-check {
+      opacity: 1;
+    }
+
+    /* Centered Editorial Form Column */
+    .workspace-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .form-column {
+      width: 100%;
+      max-width: 432px;
+    }
+
+    .view-section {
+      width: 100%;
+    }
+
+    .view-section.hidden {
+      display: none;
+    }
+
+    @keyframes viewReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-section.animate-in {
+      animation: viewReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      margin-bottom: 10px;
+    }
+
+    .step-kicker-num {
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(76, 29, 149, 0.09);
+      color: var(--brand-accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* High-Craft Phone Form */
+    .phone-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 56px;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .input-shell:hover {
+      border-color: var(--border-strong);
+    }
+
+    .input-shell:focus-within {
+      background: #ffffff;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 4px rgba(76, 29, 149, 0.12);
+    }
+
+    .input-shell.has-error {
+      background: #ffffff;
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.10);
+    }
+
+    .input-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline-start: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      flex-shrink: 0;
+      transition: color 0.18s ease;
+    }
+
+    .input-shell:focus-within .input-icon {
+      color: var(--brand-accent);
+    }
+
+    .input-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .phone-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      letter-spacing: 0.6px;
+      direction: ltr;
+      text-align: start;
+      user-select: text;
+    }
+
+    html[dir="rtl"] .phone-input {
+      text-align: right;
+    }
+
+    .phone-input::placeholder {
+      color: #a39eb3;
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .clear-input-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-inline-end: 12px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(24, 7, 50, 0.08);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .clear-input-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-input-btn:hover {
+      background: rgba(24, 7, 50, 0.15);
+      color: var(--ink-primary);
+    }
+
+    .clear-input-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .field-hint {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Error Callout */
+    .error-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.48;
+    }
+
+    .error-banner.visible {
+      display: flex;
+      animation: viewReveal 0.2s ease;
+    }
+
+    .error-banner svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Auto-Verify Status Pill (5s Idle Countdown + Loading Spinner) */
+    .auto-verify-status {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: rgba(76, 29, 149, 0.055);
+      border: 1px solid rgba(76, 29, 149, 0.14);
+      color: var(--brand-accent);
+      transition: opacity 0.2s ease;
+    }
+
+    .auto-verify-status.visible {
+      display: flex;
+      animation: viewReveal 0.22s ease;
+    }
+
+    .auto-verify-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .auto-verify-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.16);
+      flex-shrink: 0;
+    }
+
+    .auto-verify-bar {
+      width: 100%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(76, 29, 149, 0.12);
+      overflow: hidden;
+    }
+
+    .auto-verify-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4c1d95, #f5b700);
+      transition: width 0.1s linear;
+    }
+
+    /* Step 2: Matches Selection */
+    .greeting-heading {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .matches-prompt {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+
+    .matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .matches-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .matches-list::-webkit-scrollbar-thumb {
+      background: rgba(24, 7, 50, 0.15);
+      border-radius: 999px;
+    }
+
+    .academy-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-subtle);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: start;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .academy-card:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: var(--brand-accent);
+      box-shadow: 0 14px 30px -14px rgba(76, 29, 149, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .academy-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .academy-card:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .academy-card.is-selecting {
+      background: rgba(76, 29, 149, 0.05);
+      border-color: var(--brand-accent);
+      opacity: 1;
+    }
+
+    .academy-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .academy-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 12px -6px rgba(24, 7, 50, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--brand-accent);
+    }
+
+    .academy-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .academy-avatar svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .academy-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .academy-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .academy-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .role-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .role-badge.role-student {
+      background: rgba(76, 29, 149, 0.10);
+      color: #4c1d95;
+    }
+
+    .role-badge.role-teacher {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+    }
+
+    .role-badge.role-tenant {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+    }
+
+    .academy-domain {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: start;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    html[dir="rtl"] .academy-domain {
+      text-align: right;
+    }
+
+    .academy-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(76, 29, 149, 0.08);
+      color: var(--brand-accent);
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .academy-card:hover:not(:disabled) .academy-action {
+      background: var(--brand-accent);
+      color: #ffffff;
+    }
+
+    .academy-action svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .opening-status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(76, 29, 149, 0.07);
+      border: 1px solid rgba(76, 29, 149, 0.14);
+      color: var(--brand-accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .opening-status.visible {
+      display: flex;
+    }
+
+    .btn-secondary {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Authentic Crisp 12-Blade Apple UIActivityIndicatorView SVG Spinner */
+    svg.apple-spinner {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex-shrink: 0;
+      color: currentColor;
+    }
+    svg.apple-spinner rect {
+      fill: currentColor;
+      opacity: 0.18;
+      animation-name: appleBladeFade;
+      animation-duration: 0.96s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    svg.apple-spinner rect:nth-child(1)  { animation-delay: -0.96s; }
+    svg.apple-spinner rect:nth-child(2)  { animation-delay: -0.88s; }
+    svg.apple-spinner rect:nth-child(3)  { animation-delay: -0.80s; }
+    svg.apple-spinner rect:nth-child(4)  { animation-delay: -0.72s; }
+    svg.apple-spinner rect:nth-child(5)  { animation-delay: -0.64s; }
+    svg.apple-spinner rect:nth-child(6)  { animation-delay: -0.56s; }
+    svg.apple-spinner rect:nth-child(7)  { animation-delay: -0.48s; }
+    svg.apple-spinner rect:nth-child(8)  { animation-delay: -0.40s; }
+    svg.apple-spinner rect:nth-child(9)  { animation-delay: -0.32s; }
+    svg.apple-spinner rect:nth-child(10) { animation-delay: -0.24s; }
+    svg.apple-spinner rect:nth-child(11) { animation-delay: -0.16s; }
+    svg.apple-spinner rect:nth-child(12) { animation-delay: -0.08s; }
+
+    @keyframes appleBladeFade {
+      0%   { opacity: 1; }
+      100% { opacity: 0.18; }
+    }
+
+    /* Narrow Window Fallback */
+    @media (max-width: 820px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+      }
+      .brand-panel {
+        display: none;
+      }
+      .form-panel {
+        padding: 22px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-section.animate-in,
+      .error-banner.visible {
+        animation: none;
+      }
+      .academy-card,
+      .lang-dropdown,
+      .step-connector-fill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Brand Showcase Panel -->
+    <aside class="brand-panel">
+      <div class="brand-top">
+        <div class="brand-mark">
+          <div class="brand-logo-box">
+            <img src="../assets/icons/logo-v1-drop-rounded.svg" alt="TutorHamster">
+          </div>
+          <span class="brand-wordmark">TutorHamster</span>
+        </div>
+        <span class="version-chip" id="brand-version" style="display:none;"></span>
+      </div>
+
+      <div class="brand-center">
+        <div class="artwork-frame">
+          <img src="../assets/splash.svg" alt="TutorHamster">
+        </div>
+        <div class="brand-copy">
+          <h2 class="brand-headline" id="brand-headline"></h2>
+          <p class="brand-desc" id="brand-desc"></p>
+        </div>
+      </div>
+
+      <div class="step-rail" id="step-rail" aria-hidden="true">
+        <div class="step-node active" id="step-node-1">
+          <span class="step-badge" id="step-badge-1">1</span>
+          <span id="step-label-1"></span>
+        </div>
+        <div class="step-connector">
+          <div class="step-connector-fill"></div>
+        </div>
+        <div class="step-node" id="step-node-2">
+          <span class="step-badge" id="step-badge-2">2</span>
+          <span id="step-label-2"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Interactive Workspace Panel -->
+    <main class="form-panel">
+      <header class="workspace-topbar">
+        <button type="button" class="back-academy-btn" id="btn-back-academy">
+          <svg id="back-academy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+          </svg>
+          <span id="back-academy-label"></span>
+        </button>
+
+        <div class="lang-picker" id="lang-picker">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false">
+            <img class="lang-flag" id="current-lang-flag" src="" alt="" style="display:none;">
+            <span id="current-lang-label">العربية</span>
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="lang-dropdown" id="lang-dropdown" role="menu"></div>
+        </div>
+      </header>
+
+      <div class="workspace-body">
+        <div class="form-column">
+          <!-- Step 1: Phone Verification -->
+          <section class="view-section" id="phone-view">
+            <div class="step-kicker">
+              <span class="step-kicker-num">01 / 02</span>
+              <span id="identify-badge"></span>
+            </div>
+            <h1 class="page-title" id="identify-title"></h1>
+            <p class="page-subtitle" id="identify-subtitle"></p>
+
+            <form class="phone-form" id="phone-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="phone-input" id="phone-label"></label>
+                <div class="input-shell" id="input-shell">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="tel"
+                    id="phone-input"
+                    class="phone-input"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    maxlength="32"
+                    autofocus
+                  >
+                  <button type="button" class="clear-input-btn" id="clear-input-btn" aria-label="Clear">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 18 18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <span class="field-hint" id="phone-hint"></span>
+              </div>
+
+              <div class="error-banner" id="error-banner" role="alert" aria-live="polite">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4.5M12 16h.01"/>
+                </svg>
+                <span id="error-text"></span>
+              </div>
+
+              <div class="auto-verify-status" id="auto-verify-status" role="status" aria-live="polite">
+                <div class="auto-verify-row">
+                  <span class="auto-verify-dot" id="auto-verify-dot" aria-hidden="true"></span>
+                  <svg class="apple-spinner" id="submit-spinner" viewBox="0 0 36 36" style="display:none;" aria-hidden="true">
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(0 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(30 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(60 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(90 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(120 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(150 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(180 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(210 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(240 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(270 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(300 18 18)"/>
+                    <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(330 18 18)"/>
+                  </svg>
+                  <span id="auto-verify-text"></span>
+                </div>
+                <div class="auto-verify-bar" id="auto-verify-bar">
+                  <div class="auto-verify-bar-fill" id="auto-verify-bar-fill"></div>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- Step 2: Academy Matches Selection -->
+          <section class="view-section hidden" id="matches-view">
+            <div class="step-kicker">
+              <span class="step-kicker-num">02 / 02</span>
+              <span id="matches-kicker"></span>
+            </div>
+            <h1 class="greeting-heading" id="greeting-banner"></h1>
+            <p class="matches-prompt" id="matches-prompt"></p>
+
+            <div class="matches-list" id="matches-list"></div>
+
+            <div class="opening-status" id="opening-status" role="status" aria-live="polite">
+              <svg class="apple-spinner" viewBox="0 0 36 36" aria-hidden="true">
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(0 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(30 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(60 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(90 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(120 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(150 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(180 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(210 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(240 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(270 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(300 18 18)"/>
+                <rect x="16.45" y="2.2" width="3.1" height="9.2" rx="1.55" transform="rotate(330 18 18)"/>
+              </svg>
+              <span id="opening-status-text"></span>
+            </div>
+
+            <button type="button" class="btn-secondary" id="btn-change-phone">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"/>
+              </svg>
+              <span id="change-phone-label"></span>
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const APP_LANGUAGES = [
+      { code: 'ar', label: 'العربية' },
+      { code: 'en', label: 'English' },
+      { code: 'de', label: 'Deutsch' },
+      { code: 'es', label: 'Español' },
+      { code: 'fr', label: 'Français' }
+    ];
+
+    let lang = window.offlineLocale || {};
+    const flags = (window.identifyAPI && typeof window.identifyAPI.getLanguageFlags === 'function')
+      ? (window.identifyAPI.getLanguageFlags() || {})
+      : {};
+    const existingAcademy = (window.identifyAPI && typeof window.identifyAPI.getSavedAcademy === 'function')
+      ? window.identifyAPI.getSavedAcademy()
+      : null;
+
+    const AUTO_SUBMIT_DELAY_MS = 5000;
+    let isSubmitting = false;
+    let isSelecting = false;
+    let currentMatches = [];
+    let autoSubmitTimer = null;
+    let autoCountdownInterval = null;
+    let autoSubmitStartedAt = 0;
+    let lastSubmittedPhone = '';
+
+    const stepRail = document.getElementById('step-rail');
+    const stepNode1 = document.getElementById('step-node-1');
+    const stepNode2 = document.getElementById('step-node-2');
+    const stepBadge1 = document.getElementById('step-badge-1');
+
+    const btnBackAcademy = document.getElementById('btn-back-academy');
+    const backAcademyLabel = document.getElementById('back-academy-label');
+    const backAcademyIcon = document.getElementById('back-academy-icon');
+
+    const phoneView = document.getElementById('phone-view');
+    const matchesView = document.getElementById('matches-view');
+    const phoneForm = document.getElementById('phone-form');
+    const phoneInput = document.getElementById('phone-input');
+    const clearInputBtn = document.getElementById('clear-input-btn');
+    const inputShell = document.getElementById('input-shell');
+    const errorBanner = document.getElementById('error-banner');
+    const errorText = document.getElementById('error-text');
+    const autoVerifyStatus = document.getElementById('auto-verify-status');
+    const autoVerifyDot = document.getElementById('auto-verify-dot');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const autoVerifyText = document.getElementById('auto-verify-text');
+    const autoVerifyBar = document.getElementById('auto-verify-bar');
+    const autoVerifyBarFill = document.getElementById('auto-verify-bar-fill');
+    const greetingBanner = document.getElementById('greeting-banner');
+    const matchesPrompt = document.getElementById('matches-prompt');
+    const matchesList = document.getElementById('matches-list');
+    const btnChangePhone = document.getElementById('btn-change-phone');
+    const openingStatus = document.getElementById('opening-status');
+    const openingStatusText = document.getElementById('opening-status-text');
+
+    const langPicker = document.getElementById('lang-picker');
+    const langTrigger = document.getElementById('lang-trigger');
+    const langDropdown = document.getElementById('lang-dropdown');
+    const currentLangFlag = document.getElementById('current-lang-flag');
+    const currentLangLabel = document.getElementById('current-lang-label');
+
+    function extractNormalizedDigits(raw) {
+      return String(raw || '')
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/\D/g, '');
+    }
+
+    function validatePhoneLocally(raw) {
+      const digits = extractNormalizedDigits(raw);
+      if (digits.length < 8 || digits.length > 20) return false;
+      const significant = digits.replace(/^0+/, '');
+      if (significant.length < 8) return false;
+      return true;
+    }
+
+    function getRoleLabel(role) {
+      if (role === 'tenant') return lang.identifyRoleTenant || 'إدارة';
+      if (role === 'teacher') return lang.identifyRoleTeacher || 'معلم';
+      return lang.identifyRoleStudent || 'طالب';
+    }
+
+    function setActiveStep(step) {
+      if (step === 2) {
+        stepRail.classList.add('step-2');
+        stepNode1.classList.remove('active');
+        stepNode1.classList.add('done');
+        stepBadge1.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.75l6 6 9-13.5"/></svg>';
+        stepNode2.classList.add('active');
+      } else {
+        stepRail.classList.remove('step-2');
+        stepNode1.classList.add('active');
+        stepNode1.classList.remove('done');
+        stepBadge1.textContent = '1';
+        stepNode2.classList.remove('active');
+      }
+    }
+
+    function createAcademyFallbackIcon() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.9');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p1.setAttribute('d', 'M12 3 2 8l10 5 10-5-10-5Z');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute('d', 'M6 10.5v5.25c0 1.24 2.69 2.75 6 2.75s6-1.51 6-2.75V10.5');
+      svg.appendChild(p1);
+      svg.appendChild(p2);
+      return svg;
+    }
+
+    function createChevronSvg() {
+      const isRtl = (lang.dir || 'rtl') === 'rtl';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2.4');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', isRtl ? 'M15.75 19.5 8.25 12l7.5-7.5' : 'm8.25 4.5 7.5 7.5-7.5 7.5');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function renderLanguageMenu() {
+      const activeCode = (lang.lang || 'ar').toLowerCase();
+      const activeEntry = APP_LANGUAGES.find((l) => l.code === activeCode) || APP_LANGUAGES[0];
+
+      currentLangLabel.textContent = activeEntry.label;
+      if (flags[activeEntry.code]) {
+        currentLangFlag.src = flags[activeEntry.code];
+        currentLangFlag.style.display = 'block';
+      } else {
+        currentLangFlag.style.display = 'none';
+      }
+
+      langDropdown.innerHTML = '';
+      APP_LANGUAGES.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-item' + (item.code === activeCode ? ' active' : '');
+        btn.setAttribute('role', 'menuitemradio');
+        btn.setAttribute('aria-checked', item.code === activeCode ? 'true' : 'false');
+
+        const meta = document.createElement('span');
+        meta.className = 'lang-item-meta';
+        if (flags[item.code]) {
+          const img = document.createElement('img');
+          img.className = 'lang-flag';
+          img.src = flags[item.code];
+          img.alt = '';
+          img.setAttribute('aria-hidden', 'true');
+          meta.appendChild(img);
+        }
+        const span = document.createElement('span');
+        span.textContent = item.label;
+        meta.appendChild(span);
+
+        const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        check.setAttribute('class', 'lang-check');
+        check.setAttribute('viewBox', '0 0 24 24');
+        check.setAttribute('fill', 'none');
+        check.setAttribute('stroke', 'currentColor');
+        check.setAttribute('stroke-width', '2.6');
+        check.setAttribute('stroke-linecap', 'round');
+        check.setAttribute('stroke-linejoin', 'round');
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', 'M4.5 12.75l6 6 9-13.5');
+        check.appendChild(p);
+
+        btn.appendChild(meta);
+        btn.appendChild(check);
+        btn.addEventListener('click', () => {
+          langPicker.classList.remove('open');
+          langTrigger.setAttribute('aria-expanded', 'false');
+          if (window.identifyAPI && typeof window.identifyAPI.setLocale === 'function') {
+            window.identifyAPI.setLocale(item.code);
+          }
+        });
+        langDropdown.appendChild(btn);
+      });
+    }
+
+    function applyLocale(nextLocale) {
+      lang = { ...lang, ...(nextLocale || {}) };
+      const isRtl = (lang.dir || 'rtl') === 'rtl';
+      document.documentElement.setAttribute('lang', lang.lang || 'ar');
+      document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+
+      if (lang.appVersion) {
+        const verEl = document.getElementById('brand-version');
+        verEl.textContent = 'v' + lang.appVersion;
+        verEl.style.display = 'inline-flex';
+      }
+
+      document.getElementById('brand-headline').textContent = lang.identifyHeroTitle || 'أكاديميتك في متناول يدك';
+      document.getElementById('brand-desc').textContent = lang.identifyHeroDesc || 'اتصل بفصولك التفاعلية ومعلميك ومحتواك الدراسي بسهولة وأمان عبر تطبيق سطح المكتب.';
+      document.getElementById('step-label-1').textContent = lang.identifyStep1Label || 'رقم الهاتف';
+      document.getElementById('step-label-2').textContent = lang.identifyStep2Label || 'الأكاديمية';
+      document.getElementById('matches-kicker').textContent = lang.identifyStep2Label || 'الأكاديمية';
+
+      document.getElementById('identify-badge').textContent = lang.identifyBadge || 'التحقق من الأكاديمية';
+      document.getElementById('identify-title').textContent = lang.identifyWelcomeTitle || 'مرحباً بك في TutorHamster';
+      document.getElementById('identify-subtitle').textContent = lang.identifySubtitle || 'أدخل رقم الهاتف المسجل للعثور على أكاديميتك والانتقال إليها مباشرة';
+      document.getElementById('phone-label').textContent = lang.identifyPhoneLabel || 'رقم الهاتف الخاص بك';
+      phoneInput.placeholder = lang.identifyPhonePlaceholder || 'أدخل رقم الهاتف...';
+      document.getElementById('phone-hint').textContent = lang.identifyPhoneHint || 'يمكنك إدخال الرقم مع أو بدون كود الدولة';
+      document.getElementById('change-phone-label').textContent = lang.identifyChangePhone || 'تغيير رقم الهاتف';
+
+      if (isSubmitting) {
+        autoVerifyText.textContent = lang.identifyVerifying || 'جاري التحقق من رقم الهاتف...';
+      } else if (autoSubmitTimer) {
+        updateCountdownUi();
+      }
+
+      if (existingAcademy && existingAcademy.domain) {
+        const academyName = existingAcademy.academy_name || existingAcademy.domain;
+        backAcademyLabel.textContent = (lang.identifyBackToAcademy || 'العودة إلى {academy}').replace('{academy}', academyName);
+        backAcademyIcon.innerHTML = isRtl
+          ? '<path d="m8.25 4.5 7.5 7.5-7.5 7.5"/>'
+          : '<path d="M15.75 19.5 8.25 12l7.5-7.5"/>';
+        btnBackAcademy.classList.add('visible');
+      }
+
+      renderLanguageMenu();
+      if (currentMatches.length > 0 && !matchesView.classList.contains('hidden')) {
+        renderMatches(currentMatches);
+      }
+    }
+
+    function showError(message) {
+      errorText.textContent = message;
+      errorBanner.classList.add('visible');
+      inputShell.classList.add('has-error');
+    }
+
+    function clearError() {
+      errorBanner.classList.remove('visible');
+      inputShell.classList.remove('has-error');
+    }
+
+    function cancelAutoSubmitTimer() {
+      if (autoSubmitTimer) {
+        clearTimeout(autoSubmitTimer);
+        autoSubmitTimer = null;
+      }
+      if (autoCountdownInterval) {
+        clearInterval(autoCountdownInterval);
+        autoCountdownInterval = null;
+      }
+      if (!isSubmitting) {
+        autoVerifyStatus.classList.remove('visible');
+        autoVerifyBarFill.style.width = '0%';
+      }
+    }
+
+    function updateCountdownUi() {
+      const elapsed = Date.now() - autoSubmitStartedAt;
+      const remainingMs = Math.max(0, AUTO_SUBMIT_DELAY_MS - elapsed);
+      const seconds = Math.max(1, Math.ceil(remainingMs / 1000));
+      const pct = Math.min(100, (elapsed / AUTO_SUBMIT_DELAY_MS) * 100);
+      autoVerifyText.textContent = (lang.identifyAutoVerifyIn || 'سيتم التحقق تلقائياً خلال {seconds} ث...')
+        .replace('{seconds}', String(seconds));
+      autoVerifyBarFill.style.width = pct + '%';
+    }
+
+    function scheduleAutoSubmit() {
+      cancelAutoSubmitTimer();
+      const rawPhone = phoneInput.value.trim();
+      if (!rawPhone || isSubmitting) return;
+
+      autoSubmitStartedAt = Date.now();
+      autoVerifyDot.style.display = 'inline-block';
+      submitSpinner.style.display = 'none';
+      autoVerifyBar.style.display = 'block';
+      autoVerifyStatus.classList.add('visible');
+      updateCountdownUi();
+
+      autoCountdownInterval = setInterval(updateCountdownUi, 100);
+      autoSubmitTimer = setTimeout(() => {
+        cancelAutoSubmitTimer();
+        triggerPhoneVerification();
+      }, AUTO_SUBMIT_DELAY_MS);
+    }
+
+    function setLoadingState(loading) {
+      isSubmitting = loading;
+      phoneInput.disabled = loading;
+      clearInputBtn.disabled = loading;
+      if (loading) {
+        autoVerifyDot.style.display = 'none';
+        submitSpinner.style.display = 'inline-block';
+        autoVerifyBar.style.display = 'none';
+        autoVerifyText.textContent = lang.identifyVerifying || 'جاري التحقق من رقم الهاتف...';
+        autoVerifyStatus.classList.add('visible');
+      } else {
+        submitSpinner.style.display = 'none';
+        autoVerifyStatus.classList.remove('visible');
+      }
+    }
+
+    function renderMatches(matches) {
+      currentMatches = matches;
+      const firstGreeting = (matches[0] && matches[0].greeting) || (lang.identifyWelcomeTitle || 'مرحباً بك');
+      greetingBanner.textContent = firstGreeting;
+
+      matchesPrompt.textContent = matches.length === 1
+        ? (lang.identifySingleReady || 'تم العثور على أكاديميتك، اضغط عليها للدخول')
+        : (lang.identifyChooseAcademy || 'اختر الأكاديمية للدخول');
+
+      matchesList.innerHTML = '';
+      matches.forEach((match) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'academy-card';
+
+        const main = document.createElement('div');
+        main.className = 'academy-main';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'academy-avatar';
+        const logoUrl = typeof match.academy_logo_url === 'string' ? match.academy_logo_url.trim() : '';
+        if (logoUrl && /^https?:\/\//i.test(logoUrl)) {
+          const img = document.createElement('img');
+          img.src = logoUrl;
+          img.alt = '';
+          img.addEventListener('error', () => {
+            avatar.innerHTML = '';
+            avatar.appendChild(createAcademyFallbackIcon());
+          });
+          avatar.appendChild(img);
+        } else {
+          avatar.appendChild(createAcademyFallbackIcon());
+        }
+
+        const info = document.createElement('div');
+        info.className = 'academy-info';
+
+        const nameRow = document.createElement('div');
+        nameRow.className = 'academy-name-row';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'academy-name';
+        nameEl.textContent = match.academy_name || match.domain || 'TutorHamster';
+
+        const roleKey = ['tenant', 'teacher', 'student'].includes(match.role) ? match.role : 'student';
+        const roleEl = document.createElement('span');
+        roleEl.className = `role-badge role-${roleKey}`;
+        roleEl.textContent = getRoleLabel(roleKey);
+
+        nameRow.appendChild(nameEl);
+        nameRow.appendChild(roleEl);
+
+        const domainEl = document.createElement('span');
+        domainEl.className = 'academy-domain';
+        domainEl.textContent = match.domain || '';
+
+        info.appendChild(nameRow);
+        info.appendChild(domainEl);
+
+        main.appendChild(avatar);
+        main.appendChild(info);
+
+        const action = document.createElement('span');
+        action.className = 'academy-action';
+        action.appendChild(createChevronSvg());
+
+        card.appendChild(main);
+        card.appendChild(action);
+
+        card.addEventListener('click', () => handleSelectAcademy(match, card));
+        matchesList.appendChild(card);
+      });
+    }
+
+    async function handleSelectAcademy(match, selectedCard) {
+      if (isSelecting) return;
+      isSelecting = true;
+
+      matchesList.querySelectorAll('.academy-card').forEach((btn) => {
+        btn.disabled = true;
+      });
+      btnChangePhone.disabled = true;
+      if (selectedCard) selectedCard.classList.add('is-selecting');
+
+      const academyName = match.academy_name || match.domain || '';
+      openingStatusText.textContent = (lang.identifyOpeningAcademy || 'جاري فتح {academy}...')
+        .replace('{academy}', academyName);
+      openingStatus.classList.add('visible');
+
+      try {
+        if (window.identifyAPI && typeof window.identifyAPI.selectAcademy === 'function') {
+          const res = await window.identifyAPI.selectAcademy(match);
+          if (!res || !res.ok) {
+            throw new Error('Failed to save academy');
+          }
+        }
+      } catch (err) {
+        isSelecting = false;
+        openingStatus.classList.remove('visible');
+        matchesList.querySelectorAll('.academy-card').forEach((btn) => {
+          btn.disabled = false;
+          btn.classList.remove('is-selecting');
+        });
+        btnChangePhone.disabled = false;
+      }
+    }
+
+    function showMatchesView(matches) {
+      renderMatches(matches);
+      setActiveStep(2);
+      phoneView.classList.add('hidden');
+      matchesView.classList.remove('hidden');
+      matchesView.classList.add('animate-in');
+    }
+
+    function showPhoneView() {
+      cancelAutoSubmitTimer();
+      isSelecting = false;
+      lastSubmittedPhone = '';
+      setActiveStep(1);
+      openingStatus.classList.remove('visible');
+      matchesView.classList.add('hidden');
+      matchesView.classList.remove('animate-in');
+      phoneView.classList.remove('hidden');
+      phoneView.classList.add('animate-in');
+      phoneInput.focus();
+      phoneInput.select();
+    }
+
+    function syncClearBtn() {
+      clearInputBtn.classList.toggle('visible', phoneInput.value.length > 0);
+    }
+
+    async function triggerPhoneVerification() {
+      if (isSubmitting) return;
+      cancelAutoSubmitTimer();
+      clearError();
+
+      const rawPhone = phoneInput.value.trim();
+      if (!rawPhone) return;
+
+      if (!validatePhoneLocally(rawPhone)) {
+        showError(lang.identifyErrorInvalidPhone || 'يرجى إدخال رقم هاتف صحيح (من 8 إلى 20 رقماً).');
+        phoneInput.focus();
+        return;
+      }
+
+      lastSubmittedPhone = rawPhone;
+      setLoadingState(true);
+      try {
+        const res = await window.identifyAPI.identifyPhone(rawPhone);
+        if (res && res.ok && res.data && Array.isArray(res.data.matches) && res.data.matches.length > 0) {
+          setLoadingState(false);
+          showMatchesView(res.data.matches);
+          return;
+        }
+
+        let errMsg = '';
+        if (res && res.networkError) {
+          errMsg = lang.identifyErrorNetwork || 'تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.';
+        } else if (res && res.status === 429) {
+          errMsg = res.message || lang.identifyErrorRateLimit || 'تم تجاوز عدد المحاولات المسموح بها. يرجى المحاولة لاحقاً.';
+        } else if (res && (res.status === 404 || res.code === 'ACCOUNT_NOT_FOUND')) {
+          errMsg = res.message || lang.identifyErrorNotFound || 'لم يتم العثور على أي حساب أكاديمية نشط مرتبط بهذا الرقم.';
+        } else if (res && res.status === 422) {
+          const phoneErr = res.errors && Array.isArray(res.errors.phone) && res.errors.phone[0];
+          errMsg = phoneErr || res.message || lang.identifyErrorInvalidPhone || 'يرجى إدخال رقم هاتف صحيح (من 8 إلى 20 رقماً).';
+        } else {
+          errMsg = (res && res.message) || lang.identifyErrorNetwork || 'تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.';
+        }
+
+        setLoadingState(false);
+        showError(errMsg);
+      } catch (err) {
+        setLoadingState(false);
+        showError(lang.identifyErrorNetwork || 'تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.');
+      }
+    }
+
+    phoneInput.addEventListener('input', () => {
+      clearError();
+      syncClearBtn();
+      const val = phoneInput.value.trim();
+      if (!val) {
+        lastSubmittedPhone = '';
+        cancelAutoSubmitTimer();
+        return;
+      }
+      if (val !== lastSubmittedPhone) {
+        scheduleAutoSubmit();
+      }
+    });
+
+    clearInputBtn.addEventListener('click', () => {
+      phoneInput.value = '';
+      lastSubmittedPhone = '';
+      cancelAutoSubmitTimer();
+      clearError();
+      syncClearBtn();
+      phoneInput.focus();
+    });
+
+    phoneForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      triggerPhoneVerification();
+    });
+
+    btnChangePhone.addEventListener('click', () => {
+      if (isSelecting) return;
+      showPhoneView();
+    });
+
+    btnBackAcademy.addEventListener('click', () => {
+      if (window.identifyAPI && typeof window.identifyAPI.cancelSwitchAcademy === 'function') {
+        window.identifyAPI.cancelSwitchAcademy();
+      }
+    });
+
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !langPicker.classList.contains('open');
+      langPicker.classList.toggle('open', willOpen);
+      langTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!langPicker.contains(e.target)) {
+        langPicker.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        langPicker.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if (window.identifyAPI && typeof window.identifyAPI.onLocaleChanged === 'function') {
+      window.identifyAPI.onLocaleChanged((newLocale) => {
+        applyLocale(newLocale);
+      });
+    }
+
+    applyLocale(lang);
+  </script>
+</body>
+</html>

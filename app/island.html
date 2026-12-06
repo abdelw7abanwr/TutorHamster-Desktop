@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TutorHamster Island</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Baloo Bhaijaan 2', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 8px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .island-wrap {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.70, 0.66);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1.18, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1.18, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .island-wrap.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .island-wrap {
+        transform: none;
+        transition: opacity 0.14s ease;
+      }
+    }
+
+    .island-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 310px;
+      max-width: 452px;
+      min-height: 58px;
+      padding: 10px 14px 13px;
+      border-radius: 30px;
+      color: #1d1d1f;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(246, 249, 255, 0.78) 55%,
+        rgba(238, 244, 254, 0.72) 100%
+      );
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 18px 38px -10px rgba(15, 23, 42, 0.28),
+        0 5px 14px -4px rgba(15, 23, 42, 0.12),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.34);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .island-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        120% 70% at 50% 0%,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.16) 45%,
+        rgba(255, 255, 255, 0) 75%
+      );
+      pointer-events: none;
+    }
+
+    .island-pill:hover {
+      transform: scale(1.015);
+    }
+
+    .island-pill:active {
+      transform: scale(0.985);
+    }
+
+    .island-badge {
+      position: relative;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 6px 14px -4px rgba(74, 29, 150, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+
+    .island-badge.type-online {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.20), rgba(16, 185, 129, 0.12));
+      color: #16a34a;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      box-shadow: 0 6px 14px -4px rgba(22, 163, 74, 0.24);
+    }
+
+    .island-badge.type-notification {
+      background: linear-gradient(135deg, rgba(0, 113, 227, 0.18), rgba(99, 102, 241, 0.14));
+      color: #0071e3;
+      border: 1px solid rgba(0, 113, 227, 0.26);
+      box-shadow: 0 6px 14px -4px rgba(0, 113, 227, 0.24);
+    }
+
+    .island-badge.type-security {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.24), rgba(220, 38, 38, 0.16));
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      box-shadow: 0 6px 16px -4px rgba(239, 68, 68, 0.36);
+    }
+
+    .island-emoji-badge {
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: angryShake 0.55s ease-in-out;
+    }
+
+    @keyframes angryShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.12); }
+      40% { transform: rotate(10deg) scale(1.12); }
+      60% { transform: rotate(-7deg) scale(1.06); }
+      80% { transform: rotate(6deg) scale(1.03); }
+    }
+
+    .island-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .island-badge.type-online svg,
+    .island-badge.type-notification svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .island-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
+    }
+
+    .island-ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid rgba(139, 79, 214, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .island-badge.type-online .island-ripple {
+      border-color: rgba(34, 197, 94, 0.50);
+    }
+
+    .island-badge.type-notification .island-ripple {
+      border-color: rgba(0, 113, 227, 0.45);
+    }
+
+    .island-badge.type-security .island-ripple {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .island-ripple.animate {
+      animation: waterDropRipple 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes waterDropRipple {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .island-content {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-align: start;
+    }
+
+    .island-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #1d1d1f;
+      overflow-wrap: anywhere;
+    }
+
+    .island-body {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #52525b;
+      overflow-wrap: anywhere;
+    }
+
+    .island-close {
+      position: relative;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.62);
+      color: #6e6e73;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .island-close:hover {
+      background: rgba(15, 23, 42, 0.10);
+      color: #1d1d1f;
+    }
+
+    .island-close svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .island-progress-track {
+      position: absolute;
+      inset-inline: 24px;
+      bottom: 3px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .island-progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b4fd6, #0071e3);
+      transform-origin: left center;
+    }
+
+    .island-pill[dir="rtl"] .island-progress-fill {
+      transform-origin: right center;
+    }
+
+    .island-pill.type-online .island-progress-fill {
+      background: linear-gradient(90deg, #22c55e, #10b981);
+    }
+
+    .island-pill.type-security {
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .island-pill.type-security .island-progress-fill {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+    }
+
+    .island-pill.paused .island-progress-fill {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes islandCountdown {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .island-pill {
+        color: #f5f5f7;
+        background: linear-gradient(
+          145deg,
+          rgba(28, 29, 38, 0.86) 0%,
+          rgba(18, 19, 26, 0.80) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow:
+          0 20px 44px -10px rgba(0, 0, 0, 0.58),
+          0 6px 18px -4px rgba(0, 0, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.26),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .island-pill::before {
+        background: radial-gradient(
+          120% 70% at 50% 0%,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.04) 45%,
+          rgba(255, 255, 255, 0) 75%
+        );
+      }
+
+      .island-title { color: #f5f5f7; }
+      .island-body { color: #a1a1aa; }
+      .island-close {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.16);
+        color: #d4d4d8;
+      }
+      .island-close:hover {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+      .island-progress-track {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="drop-sound" src="../assets/sounds/water-drop.wav" preload="auto"></audio>
+
+  <div class="island-wrap" id="island-wrap" role="region">
+    <div class="island-pill" id="island-pill">
+      <div class="island-badge" id="island-badge">
+        <div class="island-ripple" id="island-ripple"></div>
+        <div id="island-icon-slot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+      </div>
+      <div class="island-content">
+        <p class="island-title" id="island-title"></p>
+        <p class="island-body" id="island-body"></p>
+      </div>
+      <button type="button" class="island-close" id="island-close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
+        </svg>
+      </button>
+      <div class="island-progress-track">
+        <div class="island-progress-fill" id="island-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TUTOR_LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="ex_bg" x1="0.1" y1="1" x2="0.9" y2="0"><stop offset="0" stop-color="#1B0838"/><stop offset="0.55" stop-color="#4A1D96"/><stop offset="1" stop-color="#8B4FD6"/></linearGradient>
+          <radialGradient id="ex_gl" cx="0.3" cy="0.12" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ex_st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E8CC"/><stop offset="0.55" stop-color="#D1B88C"/><stop offset="1" stop-color="#8F7550"/></linearGradient>
+          <linearGradient id="ex_sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#1B0838" stop-opacity="0.35"/></linearGradient>
+          <radialGradient id="ex_dt" cx="0.35" cy="0.28" r="0.85"><stop offset="0" stop-color="#FFF6B8"/><stop offset="0.4" stop-color="#FFDB2E"/><stop offset="1" stop-color="#F08A00"/></radialGradient>
+          <radialGradient id="ex_hl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD60A" stop-opacity="0.42"/><stop offset="1" stop-color="#FFD60A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="240" height="240" rx="54" fill="url(#ex_bg)"/>
+        <rect width="240" height="240" rx="54" fill="url(#ex_gl)"/>
+        <g transform="translate(0,6)">
+          <circle cx="120" cy="72" r="64" fill="url(#ex_hl)"/>
+          <rect x="95" y="124" width="50" height="90" rx="25" fill="#0B0220" fill-opacity="0.18"/>
+          <rect x="97" y="119" width="46" height="90" rx="23" fill="#0B0220" fill-opacity="0.22"/>
+          <rect x="99" y="107" width="42" height="90" rx="21" fill="url(#ex_st)"/>
+          <rect x="99" y="107" width="42" height="90" rx="21" fill="url(#ex_sv)"/>
+          <rect x="99" y="107" width="42" height="90" rx="21" fill="none" stroke="#fff" stroke-opacity="0.65" stroke-width="1.6"/>
+          <rect x="105" y="115" width="5" height="62" rx="2.5" fill="#fff" fill-opacity="0.6"/>
+          <path d="M120 30C133 48 146 58 146 72A26 26 0 0 1 94 72C94 58 107 48 120 30Z" fill="url(#ex_dt)"/>
+          <ellipse cx="110" cy="66" rx="5" ry="9" fill="#fff" fill-opacity="0.75" transform="rotate(18 110 66)"/>
+        </g>
+      </svg>
+    `;
+
+    const ONLINE_BADGE_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"/>
+        <path d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"/>
+        <path d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"/>
+        <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z"/>
+      </svg>
+    `;
+
+    const BELL_BADGE_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+      </svg>
+    `;
+
+    const locale = (window.islandAPI && window.islandAPI.locale) || { dir: 'rtl' };
+    const wrap = document.getElementById('island-wrap');
+    const pill = document.getElementById('island-pill');
+    const badge = document.getElementById('island-badge');
+    const iconSlot = document.getElementById('island-icon-slot');
+    const ripple = document.getElementById('island-ripple');
+    const titleEl = document.getElementById('island-title');
+    const bodyEl = document.getElementById('island-body');
+    const closeBtn = document.getElementById('island-close');
+    const progressFill = document.getElementById('island-progress-fill');
+    const dropAudio = document.getElementById('drop-sound');
+
+    document.documentElement.lang = locale.lang || 'ar';
+    pill.setAttribute('dir', locale.dir || 'rtl');
+    wrap.setAttribute('aria-label', locale.notificationsRegion || 'Notifications');
+    closeBtn.setAttribute('aria-label', locale.closeNotification || 'Close notification');
+
+    let activeItem = null;
+    let dismissTimer = null;
+    let remainingMs = 0;
+    let startedAt = 0;
+    let isPaused = false;
+    const queue = [];
+
+    function playDropAudio() {
+      try {
+        dropAudio.volume = 0.72;
+        dropAudio.currentTime = 0;
+        dropAudio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function showItem(item) {
+      activeItem = item;
+      isPaused = false;
+
+      const type = item.type || 'welcome';
+      pill.className = `island-pill type-${type}`;
+      badge.className = `island-badge type-${type}`;
+      iconSlot.innerHTML = '';
+
+      if (type === 'security') {
+        iconSlot.innerHTML = '<span class="island-emoji-badge" role="img" aria-hidden="true">😡</span>';
+      } else if (item.icon && typeof item.icon === 'string' && !item.icon.includes('notification-icon.png')) {
+        const img = document.createElement('img');
+        img.src = item.icon;
+        img.alt = '';
+        img.onerror = () => { iconSlot.innerHTML = TUTOR_LOGO_SVG; };
+        iconSlot.appendChild(img);
+      } else if (type === 'online' || type === 'success') {
+        iconSlot.innerHTML = ONLINE_BADGE_SVG;
+      } else if (type === 'notification' || type === 'info') {
+        iconSlot.innerHTML = BELL_BADGE_SVG;
+      } else {
+        iconSlot.innerHTML = TUTOR_LOGO_SVG;
+      }
+
+      titleEl.textContent = item.title || 'TutorHamster';
+      bodyEl.textContent = item.body || '';
+      bodyEl.style.display = item.body ? 'block' : 'none';
+
+      ripple.classList.remove('animate');
+      void ripple.offsetWidth;
+      ripple.classList.add('animate');
+
+      const duration = Math.max(2500, Number(item.duration) || 5500);
+      remainingMs = duration;
+      startedAt = Date.now();
+      progressFill.style.animation = 'none';
+      void progressFill.offsetWidth;
+      progressFill.style.animation = `islandCountdown ${duration}ms linear forwards`;
+
+      requestAnimationFrame(() => {
+        wrap.classList.add('visible');
+      });
+
+      if (!item.silent) {
+        playDropAudio();
+      }
+
+      if (dismissTimer) clearTimeout(dismissTimer);
+      dismissTimer = setTimeout(() => hideCurrent(), duration);
+    }
+
+    function hideCurrent() {
+      if (!activeItem) return;
+      if (dismissTimer) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+      activeItem = null;
+      isPaused = false;
+      wrap.classList.remove('visible');
+
+      setTimeout(() => {
+        if (queue.length > 0) {
+          showItem(queue.shift());
+        } else if (window.islandAPI) {
+          window.islandAPI.notifyHidden();
+        }
+      }, 420);
+    }
+
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideCurrent();
+    });
+
+    pill.addEventListener('click', () => {
+      const url = activeItem && activeItem.url ? activeItem.url : '';
+      if (window.islandAPI) {
+        window.islandAPI.notifyClicked(url);
+      }
+      hideCurrent();
+    });
+
+    pill.addEventListener('mouseenter', () => {
+      if (!activeItem || isPaused) return;
+      isPaused = true;
+      pill.classList.add('paused');
+      if (dismissTimer) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+        remainingMs = Math.max(800, remainingMs - (Date.now() - startedAt));
+      }
+    });
+
+    pill.addEventListener('mouseleave', () => {
+      if (!activeItem || !isPaused) return;
+      isPaused = false;
+      pill.classList.remove('paused');
+      startedAt = Date.now();
+      dismissTimer = setTimeout(() => hideCurrent(), remainingMs);
+    });
+
+    if (window.islandAPI) {
+      if (typeof window.islandAPI.onLocaleChanged === 'function') {
+        window.islandAPI.onLocaleChanged((newLocale) => {
+          if (!newLocale) return
+          document.documentElement.lang = newLocale.lang || 'ar'
+          pill.setAttribute('dir', newLocale.dir || 'rtl')
+          wrap.setAttribute('aria-label', newLocale.notificationsRegion || 'Notifications')
+          closeBtn.setAttribute('aria-label', newLocale.closeNotification || 'Close notification')
+        })
+      }
+      window.islandAPI.onShow((payload) => {
+        if (payload && payload.immediate) {
+          showItem(payload);
+        } else if (activeItem) {
+          queue.push(payload);
+        } else {
+          showItem(payload);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
